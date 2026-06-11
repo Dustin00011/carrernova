@@ -1,0 +1,413 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Recruiter Dashboard | CareerNova</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#adc6ff",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-primary-fixed-variant": "#004395",
+                        "surface-container-lowest": "#0F172A", // Background
+                        "on-tertiary-container": "#272a2c",
+                        "surface-container": "#1E293B", // Cards
+                        "outline-variant": "#334155", // Border
+                        "tertiary-container": "#8e9193",
+                        "on-tertiary-fixed": "#191c1e",
+                        "error-container": "#93000a",
+                        "on-tertiary": "#2d3133",
+                        "primary-fixed": "#d8e2ff",
+                        "surface": "#0F172A",
+                        "inverse-surface": "#F8FAFC",
+                        "on-primary-container": "#F8FAFC",
+                        "error": "#ffb4ab",
+                        "surface-bright": "#1E293B",
+                        "on-surface-variant": "#94A3B8",
+                        "on-background": "#F8FAFC",
+                        "surface-container-high": "#1E293B",
+                        "surface-container-low": "#0F172A",
+                        "primary": "#3B82F6", // Primary
+                        "on-primary": "#FFFFFF",
+                        "tertiary": "#06B6D4", // Accent
+                        "primary-container": "#3B82F6",
+                        "on-error": "#690005",
+                        "on-secondary-fixed-variant": "#004e5c",
+                        "on-primary-fixed": "#001a42",
+                        "inverse-on-surface": "#0F172A",
+                        "inverse-primary": "#005ac2",
+                        "on-surface": "#F8FAFC", // Text
+                        "tertiary-fixed": "#e0e3e5",
+                        "secondary-container": "#06B6D4",
+                        "secondary-fixed": "#acedff",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "surface-variant": "#1E293B",
+                        "secondary-fixed-dim": "#4cd7f6",
+                        "on-secondary-fixed": "#001f26",
+                        "background": "#0F172A",
+                        "secondary": "#94A3B8",
+                        "surface-container-highest": "#334155",
+                        "on-secondary": "#003640",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "outline": "#475569",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-container": "#00424e",
+                        "surface-dim": "#0F172A"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "margin-desktop": "64px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "lg": "24px",
+                        "xxl": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A;
+        }
+        .sidebar-item-active {
+            background-color: #3B82F6;
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-on-surface bg-background">
+<div class="flex min-h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 bg-surface-container-low border-r border-outline-variant flex flex-col h-screen fixed left-0 top-0 z-50">
+<div class="p-gutter flex items-center gap-sm">
+<img alt="CareerNova Logo" class="w-10 h-10 object-contain brightness-110" src="https://lh3.googleusercontent.com/aida/AP1WRLsmT_HUv8Yp4_p3305S3Duzm6yTXpTT79rXnKCEw12LdTp57AyBoZPSgLzf9UPgn3cQumccagA31_Lyz3anfpStTY2TRbZs2crit4vztiAv54VSJmae6oNcsxDPxDVY-9UxygQEbc-PGO2jExB0zQWpBwnrpBBWuI-EBTXQMgZr0rUzmhZEkSvZyYQ3iifnxSm0A8O342t-fSP_5ScTGpfdlob9icOhR3z_eWt1uvmApaKVtKqWRcJ7Gp0">
+<span class="font-headline-sm text-headline-sm text-primary tracking-tight">CareerNova</span>
+</div>
+<nav class="flex-1 px-md py-xl space-y-xs overflow-y-auto custom-scrollbar">
+<a class="sidebar-item-active flex items-center gap-md px-md py-sm rounded-xl transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-body-md text-body-md">Overview</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-xl text-secondary hover:bg-surface-container hover:text-on-surface transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined">work</span>
+<span class="font-body-md text-body-md">My Job Posts</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-xl text-secondary hover:bg-surface-container hover:text-on-surface transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-body-md text-body-md">Applicants</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-xl text-secondary hover:bg-surface-container hover:text-on-surface transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-xl text-secondary hover:bg-surface-container hover:text-on-surface transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<div class="p-gutter border-t border-outline-variant">
+<button class="flex items-center gap-md w-full px-md py-sm rounded-xl text-error hover:bg-error-container/20 transition-all duration-200">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md text-body-md">Logout</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 p-gutter lg:p-xxl">
+<!-- Header -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-md mb-xl">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Welcome back, Sarah</h1>
+<p class="font-body-md text-body-md text-secondary mt-1">Here's what's happening with your hiring process today.</p>
+</div>
+<button class="bg-primary-container text-white px-xl py-md rounded-xl font-label-md text-label-md flex items-center gap-sm hover:opacity-90 transition-opacity active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm">add</span>
+                    Post a New Job
+                </button>
+</header>
+<!-- Stats Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg mb-xl">
+<div class="bg-surface-container border border-outline-variant rounded-xl p-lg transition-all hover:border-primary/50 group">
+<div class="flex items-center justify-between mb-sm">
+<span class="text-secondary font-label-md text-label-md">Total Job Posts</span>
+<div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-lg">work</span>
+</div>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">12</p>
+<div class="mt-xs flex items-center gap-xs text-primary">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="text-xs font-medium">+2 this month</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-lg transition-all hover:border-primary/50 group">
+<div class="flex items-center justify-between mb-sm">
+<span class="text-secondary font-label-md text-label-md">Total Applicants</span>
+<div class="w-8 h-8 rounded-lg bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-lg">person</span>
+</div>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">248</p>
+<div class="mt-xs flex items-center gap-xs text-secondary">
+<span class="material-symbols-outlined text-sm">update</span>
+<span class="text-xs font-medium">Last 24 hours</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-lg transition-all hover:border-primary/50 group">
+<div class="flex items-center justify-between mb-sm">
+<span class="text-secondary font-label-md text-label-md">Positions Filled</span>
+<div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-500 text-lg">check_circle</span>
+</div>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">5</p>
+<div class="mt-xs flex items-center gap-xs text-emerald-500">
+<span class="material-symbols-outlined text-sm">award_star</span>
+<span class="text-xs font-medium">85% fill rate</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-lg transition-all hover:border-primary/50 group">
+<div class="flex items-center justify-between mb-sm">
+<span class="text-secondary font-label-md text-label-md">Pending Reviews</span>
+<div class="w-8 h-8 rounded-lg bg-error-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-lg">schedule</span>
+</div>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">18</p>
+<div class="mt-xs flex items-center gap-xs text-error">
+<span class="material-symbols-outlined text-sm">priority_high</span>
+<span class="text-xs font-medium">Action required</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+<!-- Recent Job Posts Table -->
+<section class="lg:col-span-2 bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent Job Posts</h2>
+<a class="text-primary font-label-md text-label-md hover:underline" href="#">View All</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-highest/30">
+<th class="p-lg font-label-md text-label-md text-secondary border-b border-outline-variant">Job Title</th>
+<th class="p-lg font-label-md text-label-md text-secondary border-b border-outline-variant">Type</th>
+<th class="p-lg font-label-md text-label-md text-secondary border-b border-outline-variant">Applicants</th>
+<th class="p-lg font-label-md text-label-md text-secondary border-b border-outline-variant">Status</th>
+<th class="p-lg font-label-md text-label-md text-secondary border-b border-outline-variant">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-highest/20 transition-colors">
+<td class="p-lg">
+<div class="font-body-md text-body-md font-semibold">Senior UX Designer</div>
+<div class="text-xs text-secondary">Posted 3 days ago</div>
+</td>
+<td class="p-lg font-body-sm text-body-sm text-on-surface">Full-time</td>
+<td class="p-lg">
+<div class="flex items-center gap-xs">
+<span class="font-body-md text-body-md font-medium">45</span>
+<span class="text-xs text-primary font-medium">+12 new</span>
+</div>
+</td>
+<td class="p-lg">
+<span class="px-md py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Active</span>
+</td>
+<td class="p-lg">
+<div class="flex gap-md">
+<button class="text-primary hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="text-secondary hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-lg">visibility</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-highest/20 transition-colors">
+<td class="p-lg">
+<div class="font-body-md text-body-md font-semibold">Frontend Engineer (React)</div>
+<div class="text-xs text-secondary">Posted 1 week ago</div>
+</td>
+<td class="p-lg font-body-sm text-body-sm text-on-surface">Remote</td>
+<td class="p-lg">
+<div class="flex items-center gap-xs">
+<span class="font-body-md text-body-md font-medium">82</span>
+<span class="text-xs text-primary font-medium">+5 new</span>
+</div>
+</td>
+<td class="p-lg">
+<span class="px-md py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Active</span>
+</td>
+<td class="p-lg">
+<div class="flex gap-md">
+<button class="text-primary hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="text-secondary hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-lg">visibility</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-highest/20 transition-colors">
+<td class="p-lg">
+<div class="font-body-md text-body-md font-semibold">Product Manager</div>
+<div class="text-xs text-secondary">Posted 2 weeks ago</div>
+</td>
+<td class="p-lg font-body-sm text-body-sm text-on-surface">Full-time</td>
+<td class="p-lg">
+<div class="flex items-center gap-xs">
+<span class="font-body-md text-body-md font-medium">121</span>
+<span class="text-xs text-secondary font-medium">Completed</span>
+</div>
+</td>
+<td class="p-lg">
+<span class="px-md py-1 rounded-full bg-surface-container-highest text-secondary text-[10px] font-bold uppercase tracking-wider">Paused</span>
+</td>
+<td class="p-lg">
+<div class="flex gap-md">
+<button class="text-primary hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="text-secondary hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-lg">visibility</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Recent Applicants Section -->
+<section class="bg-surface-container border border-outline-variant rounded-xl flex flex-col h-full">
+<div class="p-lg border-b border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent Applicants</h2>
+</div>
+<div class="flex-1 p-lg space-y-lg">
+<!-- Applicant Item 1 -->
+<div class="flex items-center justify-between p-md rounded-xl hover:bg-surface-container-highest/20 transition-all border border-transparent hover:border-outline-variant/30">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-outline-variant">
+<img alt="Alex Rivera Profile Photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8L6bJH9Oxg3ThX3bdCZfvTwNN7dAZfSauOnlSlHRJk6zFXhKwDnxUrQ4Coct-m_5pNKgZutitIBH3OMcpT05KstN_T1BpajoEF5llN_Ot-nBWQmLYHNIRUZ7XfpUFaINzbnObIzE-KAcl2r0wn5foPWu18UabZ_0e-TxLfwleFfgsOTl8-EPnrtK5vsXC1WMDjXOhf_Mq8ImvbwR6IKZbTaju7EXb44x_v263dTTmADZG4D06_rAW08GsUC4PTKh_nFecRBF9L8A">
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Alex Rivera</p>
+<p class="text-xs text-secondary">Senior UX Designer</p>
+</div>
+</div>
+<div class="text-right">
+<span class="bg-primary/20 text-primary text-[10px] px-sm py-0.5 rounded-full font-bold">92% Match</span>
+<div class="mt-sm">
+<button class="text-primary text-xs font-semibold hover:underline">View Profile</button>
+</div>
+</div>
+</div>
+<!-- Applicant Item 2 -->
+<div class="flex items-center justify-between p-md rounded-xl hover:bg-surface-container-highest/20 transition-all border border-transparent hover:border-outline-variant/30">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-outline-variant">
+<img alt="Jordan Smith Profile Photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxZ5lyKR-qiT3Kgd0bLypjWBT0ciPG69sjclgxLV4ntCC2P88GFRhOitL5P-HRdiFKJXy4FR99PUHJidxxecqzO5_FiArqpPed_3ILGY7KR-Rl_wZMDahkJYmqUnpQVtqp7ftk2dZ3jgC79oCYV3peOECm4KWB1WbvHqcqj6llM_NrHrJOgV9m1TPuC5TQ3G15rYjIBH7P28Ekrr0k6wnqHWaGyzrBSj8EYrsGldXRnQNe6gwvk5M2tiLYRvg5_PvRNi5ZDcMQ4Hg">
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Jordan Smith</p>
+<p class="text-xs text-secondary">Frontend Engineer</p>
+</div>
+</div>
+<div class="text-right">
+<span class="bg-primary/20 text-primary text-[10px] px-sm py-0.5 rounded-full font-bold">88% Match</span>
+<div class="mt-sm">
+<button class="text-primary text-xs font-semibold hover:underline">View Profile</button>
+</div>
+</div>
+</div>
+<!-- Applicant Item 3 -->
+<div class="flex items-center justify-between p-md rounded-xl hover:bg-surface-container-highest/20 transition-all border border-transparent hover:border-outline-variant/30">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-outline-variant">
+<img alt="Taylor Chen Profile Photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQYRQM5xBJLGu7WBNR4cNBi85KwRF4hu9SDCou_u66E9RZ5HGgZu5slRxQ8GNji3gHkvZ5v6wQDOH5jcQQCMTxn6k0iE9Z81I9_LDnApMAxvzEhHBmYwZRzjwrpKsBhcXah4SQYSxXoqT4hAuBnJCpnMq54gxstUfeV5Ybvef5lC70RIILGwnGO44AvgI0nXJBJ9kYpuChtny1FxeFCoyETNuW0hsLSOjUUCULpXqwQwCfEvKta6ZRKZSC6qcioldt0YgmdUnkeKc">
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Taylor Chen</p>
+<p class="text-xs text-secondary">Product Manager</p>
+</div>
+</div>
+<div class="text-right">
+<span class="bg-primary/20 text-primary text-[10px] px-sm py-0.5 rounded-full font-bold">85% Match</span>
+<div class="mt-sm">
+<button class="text-primary text-xs font-semibold hover:underline">View Profile</button>
+</div>
+</div>
+</div>
+<div class="pt-md">
+<button class="w-full py-md border border-outline-variant rounded-xl font-label-md text-label-md text-secondary hover:bg-surface-container-highest transition-colors">
+                                View all 248 applicants
+                            </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Script for simple interactivity -->
+<script>
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if(this.getAttribute('href') === '#') e.preventDefault();
+                document.querySelectorAll('nav a').forEach(l => {
+                    l.classList.remove('sidebar-item-active');
+                    l.classList.add('text-secondary', 'hover:bg-surface-container', 'hover:text-on-surface');
+                    l.querySelector('.material-symbols-outlined').style.fontVariationSettings = "'FILL' 0";
+                });
+                this.classList.add('sidebar-item-active');
+                this.classList.remove('text-secondary', 'hover:bg-surface-container', 'hover:text-on-surface');
+                this.querySelector('.material-symbols-outlined').style.fontVariationSettings = "'FILL' 1";
+            });
+        });
+    </script>
+</body></html>

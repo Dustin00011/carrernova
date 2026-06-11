@@ -1,0 +1,294 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>CareerNova | Land Your Dream Job</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#3B82F6",
+                        "surface-tint": "#3B82F6",
+                        "surface-dim": "#0F172A",
+                        "primary-fixed-dim": "#3B82F6",
+                        "on-secondary-container": "#94A3B8",
+                        "surface-bright": "#1E293B",
+                        "secondary": "#94A3B8",
+                        "on-primary": "#FFFFFF",
+                        "surface-container": "#1E293B",
+                        "on-primary-fixed": "#0F172A",
+                        "outline-variant": "#334155",
+                        "surface-container-high": "#1E293B",
+                        "on-primary-container": "#F8FAFC",
+                        "on-surface": "#F8FAFC",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#0F172A",
+                        "on-tertiary-fixed-variant": "#06B6D4",
+                        "on-secondary-fixed-variant": "#94A3B8",
+                        "on-secondary": "#FFFFFF",
+                        "on-background": "#F8FAFC",
+                        "secondary-container": "#1E293B",
+                        "surface-container-low": "#0F172A",
+                        "secondary-fixed-dim": "#94A3B8",
+                        "primary-fixed": "#3B82F6",
+                        "on-surface-variant": "#CBD5E1",
+                        "on-primary-fixed-variant": "#3B82F6",
+                        "on-secondary-fixed": "#F8FAFC",
+                        "inverse-primary": "#3B82F6",
+                        "primary-container": "#3B82F6",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#06B6D4",
+                        "surface": "#0F172A",
+                        "on-tertiary": "#FFFFFF",
+                        "tertiary-container": "#06B6D4",
+                        "secondary-fixed": "#1E293B",
+                        "tertiary": "#06B6D4",
+                        "on-tertiary-fixed": "#0F172A",
+                        "inverse-surface": "#F8FAFC",
+                        "on-tertiary-container": "#F8FAFC",
+                        "error": "#ef4444",
+                        "surface-container-highest": "#1E293B",
+                        "tertiary-fixed": "#06B6D4",
+                        "outline": "#475569",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#0F172A",
+                        "surface-variant": "#1E293B",
+                        "background": "#0F172A"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "container-max": "1280px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "xxl": "48px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0F172A; color: #F8FAFC; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: #1E293B; border: 1px solid #334155; }
+        .transition-standard { transition: all 0.2s ease-in-out; }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface w-full top-0 sticky z-50 border-b border-outline-variant">
+<div class="flex justify-between items-center h-16 px-gutter max-w-container-max mx-auto">
+<div class="flex items-center gap-sm">
+<img alt="CareerNova Logo" class="h-8 w-8 object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLsmT_HUv8Yp4_p3305S3Duzm6yTXpTT79rXnKCEw12LdTp57AyBoZPSgLzf9UPgn3cQumccagA31_Lyz3anfpStTY2TRbZs2crit4vztiAv54VSJmae6oNcsxDPxDVY-9UxygQEbc-PGO2jExB0zQWpBwnrpBBWuI-EBTXQMgZr0rUzmhZEkSvZyYQ3iifnxSm0A8O342t-fSP_5ScTGpfdlob9icOhR3z_eWt1uvmApaKVtKqWRcJ7Gp0">
+<span class="font-headline-md text-headline-md font-bold text-primary">CareerNova</span>
+</div>
+<nav class="hidden md:flex items-center gap-xl">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">Dashboard</a>
+<a class="text-secondary hover:text-primary transition-colors font-body-md text-body-md" href="#">Resume Analyzer</a>
+<a class="text-secondary hover:text-primary transition-colors font-body-md text-body-md" href="#">Job Matcher</a>
+<a class="text-secondary hover:text-primary transition-colors font-body-md text-body-md" href="#">Profile</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="hidden sm:block text-secondary font-label-md text-label-md hover:text-primary transition-standard">Sign In</button>
+<button class="bg-primary text-white px-lg py-sm rounded-lg font-label-md text-label-md hover:opacity-90 transition-standard">Sign Out</button>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-surface-container-lowest py-xxl md:py-[120px]">
+<div class="max-w-container-max mx-auto px-gutter relative z-10 grid md:grid-cols-2 gap-xl items-center">
+<div class="space-y-xl">
+<h1 class="font-display-lg text-display-lg md:text-[56px] leading-tight text-on-background max-w-xl">
+                        Land Your Dream Job or Internship
+                    </h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-lg">
+                        Upload your resume, get AI feedback, and match with the best opportunities. CareerNova bridges the gap between potential and professional success.
+                    </p>
+<div class="flex flex-wrap gap-md">
+<button class="bg-primary text-white px-xxl py-md rounded-lg font-label-md text-label-md hover:opacity-90 transition-standard shadow-sm">
+                            Get Started
+                        </button>
+<button class="border border-outline-variant bg-surface-container text-on-surface px-xxl py-md rounded-lg font-label-md text-label-md hover:bg-outline-variant transition-standard">
+                            Browse Jobs
+                        </button>
+</div>
+</div>
+<div class="hidden md:block relative">
+<div class="aspect-square rounded-full bg-primary/10 absolute -top-12 -right-12 w-full h-full -z-10 animate-pulse"></div>
+<img class="rounded-xl object-cover shadow-xl border border-outline-variant w-full h-[500px]" data-alt="A bright, minimalist office setting where a young professional student is confidently working on a laptop. The lighting is high-key and natural, creating a professional yet welcoming corporate-minimalist aesthetic. Blue accents and clean white walls reflect the CareerNova brand identity, symbolizing career growth and professional clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu7ivRwJRW_nCBPgDTCXGn3dzzM_R25xGzQUjIwBPqQJ1PLnBQkrNHwVSsJsDe2ODk7ZJSh5r5fEYsik0x35jSi2EYlr65qzEdWpDCQqK5x3u116acgYJUmIIAfIZTYvo5-Ux4ssxjf-CHUuSq-5zAnltOnEKvp_iYT4pAYmsiU_h6SE7zMEOzS2sqAqphLQks0W2Noay3h4HX1FLHyttuVhX6JKR0vIPTzEK1rvgUVw5zDsBEJyBgAxAid28k3T4wpIJBD92j4kk">
+</div>
+</div>
+</section>
+<!-- Features Section -->
+<section class="py-xxl bg-background">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-xxl">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-md">Everything you need to succeed</h2>
+<div class="h-1 w-20 bg-primary mx-auto rounded-full"></div>
+</div>
+<div class="grid md:grid-cols-3 gap-lg">
+<!-- Feature 1 -->
+<div class="glass-card p-xl rounded-xl hover:shadow-md transition-standard group">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-lg group-hover:bg-primary group-hover:text-white transition-standard">
+<span class="material-symbols-outlined text-primary group-hover:text-white">description</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-sm text-on-background">Resume Analysis</h3>
+<p class="font-body-sm text-body-sm text-secondary">Our AI-powered engine analyzes your resume against industry standards and provides actionable feedback to help you stand out.</p>
+</div>
+<!-- Feature 2 -->
+<div class="glass-card p-xl rounded-xl hover:shadow-md transition-standard group">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-lg group-hover:bg-primary group-hover:text-white transition-standard">
+<span class="material-symbols-outlined text-primary group-hover:text-white">target</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-sm text-on-background">Job Matching</h3>
+<p class="font-body-sm text-body-sm text-secondary">Stop searching and start finding. We match your specific skills and aspirations with verified high-quality openings.</p>
+</div>
+<!-- Feature 3 -->
+<div class="glass-card p-xl rounded-xl hover:shadow-md transition-standard group">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-lg group-hover:bg-primary group-hover:text-white transition-standard">
+<span class="material-symbols-outlined text-primary group-hover:text-white">bar_chart</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-sm text-on-background">Application Tracking</h3>
+<p class="font-body-sm text-body-sm text-secondary">Manage your entire career journey from a single dashboard. Track applications, interviews, and follow-ups effortlessly.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Jobs Section -->
+<section class="py-xxl bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="flex justify-between items-end mb-xxl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Recent Opportunities</h2>
+<p class="text-secondary font-body-sm text-body-sm mt-xs">Curated listings for your career level</p>
+</div>
+<a class="text-primary font-label-md text-label-md hover:underline flex items-center gap-xs" href="#">
+                        View all jobs <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid md:grid-cols-3 gap-lg">
+<!-- Job Card 1 -->
+<div class="bg-surface-container border border-outline-variant p-lg rounded-xl flex flex-col justify-between hover:border-primary transition-standard">
+<div>
+<div class="flex justify-between items-start mb-md">
+<div class="bg-surface-dim p-sm rounded-lg">
+<span class="material-symbols-outlined text-primary">terminal</span>
+</div>
+<span class="bg-primary/20 text-primary px-sm py-xs rounded-full text-[10px] font-bold uppercase tracking-wider">New</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-background">Software Engineer</h4>
+<p class="text-secondary font-body-sm text-body-sm mb-sm">TechFlow Systems</p>
+<div class="flex items-center gap-xs text-secondary font-label-sm text-label-sm mb-xl">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                                San Francisco, CA
+                            </div>
+</div>
+<button class="w-full bg-primary text-white py-sm rounded-lg font-label-md text-label-md hover:opacity-90 transition-standard">Apply Now</button>
+</div>
+<!-- Job Card 2 -->
+<div class="bg-surface-container border border-outline-variant p-lg rounded-xl flex flex-col justify-between hover:border-primary transition-standard">
+<div>
+<div class="flex justify-between items-start mb-md">
+<div class="bg-surface-dim p-sm rounded-lg">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-background">Product Manager</h4>
+<p class="text-secondary font-body-sm text-body-sm mb-sm">NovaGrowth Inc.</p>
+<div class="flex items-center gap-xs text-secondary font-label-sm text-label-sm mb-xl">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                                New York, NY
+                            </div>
+</div>
+<button class="w-full bg-primary text-white py-sm rounded-lg font-label-md text-label-md hover:opacity-90 transition-standard">Apply Now</button>
+</div>
+<!-- Job Card 3 -->
+<div class="bg-surface-container border border-outline-variant p-lg rounded-xl flex flex-col justify-between hover:border-primary transition-standard">
+<div>
+<div class="flex justify-between items-start mb-md">
+<div class="bg-surface-dim p-sm rounded-lg">
+<span class="material-symbols-outlined text-primary">draw</span>
+</div>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-background">UX/UI Designer</h4>
+<p class="text-secondary font-body-sm text-body-sm mb-sm">CreativeSphere</p>
+<div class="flex items-center gap-xs text-secondary font-label-sm text-label-sm mb-xl">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                                Remote
+                            </div>
+</div>
+<button class="w-full bg-primary text-white py-sm rounded-lg font-label-md text-label-md hover:opacity-90 transition-standard">Apply Now</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low w-full py-xl border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter max-w-container-max mx-auto gap-lg">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<div class="flex items-center gap-sm">
+<img alt="CareerNova Logo" class="h-6 w-6" src="https://lh3.googleusercontent.com/aida/AP1WRLsmT_HUv8Yp4_p3305S3Duzm6yTXpTT79rXnKCEw12LdTp57AyBoZPSgLzf9UPgn3cQumccagA31_Lyz3anfpStTY2TRbZs2crit4vztiAv54VSJmae6oNcsxDPxDVY-9UxygQEbc-PGO2jExB0zQWpBwnrpBBWuI-EBTXQMgZr0rUzmhZEkSvZyYQ3iifnxSm0A8O342t-fSP_5ScTGpfdlob9icOhR3z_eWt1uvmApaKVtKqWRcJ7Gp0">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">CareerNova</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary opacity-80 mt-xs">© 2024 CareerNova. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-xl">
+<a class="font-body-sm text-body-sm text-secondary hover:underline hover:text-primary transition-opacity" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-secondary hover:underline hover:text-primary transition-opacity" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-secondary hover:underline hover:text-primary transition-opacity" href="#">Help Center</a>
+<a class="font-body-sm text-body-sm text-secondary hover:underline hover:text-primary transition-opacity" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for job cards
+        document.querySelectorAll('.bg-surface-container').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+            card.style.transition = 'transform 0.2s ease-out, border-color 0.2s ease-out';
+        });
+    </script>
+</body></html>
